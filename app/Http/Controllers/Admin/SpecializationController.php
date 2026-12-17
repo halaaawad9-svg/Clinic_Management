@@ -1,7 +1,7 @@
 <?php
 
-namespace App\Http\Controllers;
-
+namespace App\Http\Controllers\Admin;
+ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSpcializationRequest;
 use App\Http\Resources\SpecializationResource;
 use App\Models\Specialization;

@@ -29,6 +29,7 @@ class StoreDoctorRequest extends FormRequest
             'phone' => 'required|string',
             'email' => 'required|email',
             'password' => 'required|string',
+            'specialization_id'=>['required','exists:specializations,id']
         ];
     }
 }

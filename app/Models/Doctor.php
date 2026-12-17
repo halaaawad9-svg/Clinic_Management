@@ -14,9 +14,19 @@ class Doctor extends Authenticatable
 'phone',
 'email',
 'password',
-'is_active'
+'specialization_id'
     ];
     protected $hidden = ['password'];
+    protected $attributes=[
+'is_active'=>true,
+    ];
+protected function casts():array
+{
+    return[
+        'password'=>'hashed',
+        'is_active'=>'boolean'
+    ];
+}
     public function specialization(){
 return $this->belongsTo(Specialization::class);
     }

@@ -21,7 +21,7 @@ class AuthController extends Controller
               'patient'=>Patient::class,
         };
         $user=$model::where('email',$data['email'])->first();
-if(!$user || Hash::check($data['passowrd'],$user->password)){
+if(!$user || !Hash::check($data['password'],$user->password)){
     return response()->json(['message'=>'invalide email or passowrd']);
 };
 $token=$user->createToken($data['account_type'].'_token')->plainTextToken;
