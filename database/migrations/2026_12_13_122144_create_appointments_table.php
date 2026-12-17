@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignid('doctor_id');
                 $table->foreignid('patient_id');
                    $table->dateTime('appointment_at');
-                      $table->string('status')->pending();
+                      $table->string('status')->default('pending');
                       $table->text('notes')->nullable();
             $table->timestamps();
         });
