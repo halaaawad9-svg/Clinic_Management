@@ -15,16 +15,16 @@ class AuthController extends Controller
 {
     public function login(LoginRequest $request){
         $data=$request->validated();
-        $model= match($data['account_type']){
+        $model=match($data['account_type']){
             'admin'=>Admin::class,
              'doctor'=>Doctor::class,
               'patient'=>Patient::class,
         };
-        $user=$model::where('email',$data['data'])->first();
+        $user=$model::where('email',$data['email'])->first();
 if(!$user || Hash::check($data['passowrd'],$user->password)){
     return response()->json(['message'=>'invalide email or passowrd']);
 };
-$token=$user->createToken('auth_token')->plainTextToken;
+$token=$user->createToken($data['account_type'].'_token')->plainTextToken;
  return response()->json([
     'data' => [
         'user' => [

@@ -25,7 +25,7 @@ class LoginRequest extends FormRequest
         return [
             'account_type'=>'required|in:admin,doctor,patient',
             'email'=>'required|email',
-            'password'=>'requigired|string',
+            'password'=>'required|string',
 
         ];
     }

@@ -37,4 +37,4 @@ Route::put('/appointments/{id}',[AppointmentsController::class,'update']);
 Route::delete('/appointments/{id}',[AppointmentsController::class,'destroy']);
 //Authn functions
 Route::post('/login',[AuthController::class,'login']);
-Route::post('/logout',[AuthController::class,'logout']);
+Route::post('/logout',[AuthController::class,'logout'])->middleware('auth:admin-api,doctor-api,patient-api');

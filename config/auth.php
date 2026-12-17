@@ -42,6 +42,7 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        
         'guards' => [
     'admin-api' => [
         'driver' => 'sanctum',
