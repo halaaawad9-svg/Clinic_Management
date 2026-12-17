@@ -1,14 +1,13 @@
 <?php
 
-use App\Http\Controllers\AppointmentController;
-use App\Http\Controllers\AppointmentsController;
-use App\Http\Controllers\Auth\AuthController;
+use App\Http\Admin\Controllers\AppointmentController as ControllersAppointmentController;
+use App\Http\Admin\Controllers\PatientController as ControllersPatientController;
+use App\Http\Controllers\Admin\AppointmentController;
 use App\Http\Controllers\Admin\DoctorController;
-use App\Http\Controllers\Admin\SpecializationController as AdminSpecializationController;
-use App\Http\Controllers\PatientController;
+use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Admin\SpecializationController;
-use App\Http\Controllers\Patient\Auth\AuthController as AuthAuthController;
-use App\Models\Specialization;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Patient\Auth\AuthController as PatientAuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,10 +16,10 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 //Patient CRUD Operations
-Route::apiResource('patients',PatientController::class);
+Route::apiResource('patients',ControllersPatientController::class);
 
 //Authn functions
-Route::post('/register',[AuthAuthController::class,'register']);
+Route::post('/register',[PatientAuthController::class,'register']);
 Route::post('/login',[AuthController::class,'login']);
 Route::post('/logout',[AuthController::class,'logout'])->middleware('auth:admin-api,doctor-api,patient-api');
 //Admin Functions
@@ -31,6 +30,6 @@ Route::apiResource('doctors',DoctorController::class);
 //Specialization CRUD Operations
 Route::apiResource('specializations',SpecializationController::class);
 //Appointment CRUD Operations
-Route::apiResource('appointments',AppointmentController::class);
+Route::apiResource('appointments',ControllersAppointmentController::class);
   }
 );
