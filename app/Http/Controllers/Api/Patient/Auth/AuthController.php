@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Patient\Auth;
+namespace App\Http\Controllers\Api\Patient\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;

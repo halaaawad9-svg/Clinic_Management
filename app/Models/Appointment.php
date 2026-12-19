@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AppointmentStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 
 class Appointment extends Model
@@ -13,6 +14,13 @@ class Appointment extends Model
 'status',
 'notes'
     ];
+    public function casts():array 
+   {
+      return [
+            'appointment_at' => 'datetime',
+            'status' => AppointmentStatusEnum::class,
+        ];
+   }
       public function doctor(){
 return $this->belongsTo(Doctor::class);
     }
